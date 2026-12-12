@@ -1,17 +1,23 @@
-
-
 services:
 
   hikvisionmqtt:
     build: .
+    # or: image: ghcr.io/<owner>/hikcom:latest
+    restart: unless-stopped
     environment:
       - intercom_host=192.168.13.123
       - intercom_user=admin
       - intercom_pass=xxx
+      # - intercom_port=8000
 
       - mqtt_host=192.168.13.10
       - mqtt_user=
       - mqtt_pass=
       - mqtt_topic=intercom1
+      # - mqtt_port=1883
 
-    
+      # Optional
+      # - device_name=Intercom
+      # - off_delay=30
+      # - remove_legacy_code_sensor=true
+      # - log_level=INFO
